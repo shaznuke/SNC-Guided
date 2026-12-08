@@ -1,24 +1,43 @@
 {
-  "name": "SNC Guided - Personal Workout Tracker",
-  "short_name": "SNC Guided",
-  "description": "Tailored 6-Week Strength & Conditioning Program Tracker",
-  "start_url": "./index.html",
+  "name": "Block Three SNC — Strength, Conditioning & Rehab",
+  "short_name": "Block 3 SNC",
+  "description": "6-Week Strength & Conditioning, Shoulder Stability, and Adductor Rehab Progressive Web App with built-in video tutorials.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0a0b0e",
-  "theme_color": "#0a0b0e",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0C10",
+  "theme_color": "#0A0C10",
   "icons": [
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

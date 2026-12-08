@@ -295,12 +295,16 @@ class AppController {
         if (confirm("Force update app to latest version?")) {
           if ('caches' in window) {
             caches.keys().then((names) => {
-              names.forEach((name) => caches.delete(name));
+              names.forEach((name) => {
+                if (name.startsWith('snc-workout-v2-')) caches.delete(name);
+              });
             });
           }
           if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then((registrations) => {
-              registrations.forEach((r) => r.unregister());
+              registrations.forEach((r) => {
+                if (r.scope.includes('/v2/')) r.unregister();
+              });
             });
           }
           setTimeout(() => location.reload(true), 500);
