@@ -18,7 +18,7 @@
   <!-- Legacy Cache Migration (cleans up old SNC Guided v10 root cache without touching user data) -->
   <script>
     (function () {
-      const APP_BUILD = 'block3-v1.0.0';
+      const APP_BUILD = 'block3-v1.1.0';
       try {
         const prevBuild = localStorage.getItem('snc_app_build_version');
         if (prevBuild && prevBuild !== APP_BUILD) {
@@ -26,7 +26,7 @@
           if ('caches' in window) {
             caches.keys().then(function (names) {
               names.forEach(function (name) {
-                if (name === 'snc-workout-v10' || (name.startsWith('snc-workout-') && !name.startsWith('snc-workout-v2-'))) {
+                if (name === 'snc-workout-v10' || name === 'block-three-snc-v1' || (name.startsWith('snc-workout-') && !name.startsWith('snc-workout-v2-'))) {
                   caches.delete(name);
                 }
               });
@@ -300,6 +300,7 @@
     const SESSIONS = [
       {
         id: 'day1',
+        dayLabel: 'Day 1',
         shortTitle: 'Day 1',
         title: 'Day 1 — Hinge & Overhead',
         subtitle: 'Deadlift • Military Press • Conditioning',
@@ -332,6 +333,7 @@
       },
       {
         id: 'day2',
+        dayLabel: 'Day 2',
         shortTitle: 'Day 2',
         title: 'Day 2 — Front Squat & Pull',
         subtitle: 'BB Front Rack Squats • Pendlay Rows • Conditioning',
@@ -364,6 +366,7 @@
       },
       {
         id: 'day3',
+        dayLabel: 'Day 3',
         shortTitle: 'Day 3',
         title: 'Day 3 — Split Squat & Bench',
         subtitle: 'BB Split Squats • Flat Bench • Conditioning',
@@ -396,8 +399,9 @@
       },
       {
         id: 'shoulder',
-        shortTitle: 'Shoulder',
-        title: 'Shoulder Stability Set',
+        dayLabel: 'Day 4',
+        shortTitle: 'Day 4 • Shoulder',
+        title: 'Day 4 — Shoulder Stability Rehab',
         subtitle: 'Thoracic • Scap Control • Loaded Mobility • Serratus',
         category: 'rehab',
         accent: 'rehab',
@@ -411,8 +415,9 @@
       },
       {
         id: 'adductor',
-        shortTitle: 'Adductor',
-        title: 'Rehab Set — Adductor',
+        dayLabel: 'Day 5',
+        shortTitle: 'Day 5 • Adductor',
+        title: 'Day 5 — Hip Adductor Rehab',
         subtitle: 'Hip Distraction • Adductor Mobility • Eccentric & Plank',
         category: 'rehab',
         accent: 'rehab',
@@ -1074,7 +1079,7 @@
                 <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Select Training Week</h2>
               </div>
               <div class="text-xs font-semibold text-gray-400 bg-elevated px-3 py-1.5 rounded-full border border-borderdim tabular-nums">
-                ${weekCompletedCount}/5 Sessions Done
+                ${weekCompletedCount}/5 Days Done
               </div>
             </div>
 
@@ -1133,19 +1138,19 @@
           <!-- Main Strength & Conditioning Days -->
           <section class="space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400">Strength &amp; Conditioning Split</h3>
-              <span class="text-xs text-gray-500">16 exercises / session</span>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400">Days 1–3 • Strength &amp; Conditioning</h3>
+              <span class="text-xs text-gray-500">3 gym days / week • 16 exercises / day</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               ${sncSessions.map(s => renderSessionCard(s)).join('')}
             </div>
           </section>
 
-          <!-- Stability & Rehab Sets -->
+          <!-- Dedicated Rehab Days -->
           <section class="space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-rehab">Stability &amp; Rehab Protocols</h3>
-              <span class="text-xs text-gray-500">Inbuilt IG &amp; YouTube Tutorials</span>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-rehab">Days 4–5 • Dedicated Rehab Days</h3>
+              <span class="text-xs text-gray-500">2 separate off-days • Shoulder &amp; Hip Adductor</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${rehabSessions.map(s => renderSessionCard(s)).join('')}
@@ -1176,7 +1181,7 @@
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                 isRehab ? 'bg-rehab/15 text-rehab' : 'bg-volt/15 text-volt'
-              }">${isRehab ? 'Rehab / Prehab' : `Week ${state.selectedWeek}`}</span>
+              }">${isRehab ? `Week ${state.selectedWeek} • Rehab Day` : `Week ${state.selectedWeek} • Gym Day`}</span>
               ${done
                 ? '<span class="text-[11px] font-bold text-emerald-400 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Logged</span>'
                 : (inProgress
@@ -1638,6 +1643,7 @@
           list.push({
             ...ex,
             sessionId: s.id,
+            sessionDay: s.dayLabel || s.shortTitle,
             sessionShort: s.shortTitle,
             sessionTitle: s.title,
             category: s.category,
@@ -1668,8 +1674,8 @@
         { id: 'day1', label: 'Day 1' },
         { id: 'day2', label: 'Day 2' },
         { id: 'day3', label: 'Day 3' },
-        { id: 'shoulder', label: 'Shoulder Set' },
-        { id: 'adductor', label: 'Adductor Rehab' },
+        { id: 'shoulder', label: 'Day 4: Shoulder' },
+        { id: 'adductor', label: 'Day 5: Adductor' },
         { id: 'Mains', label: 'Main Lifts' },
         { id: 'Conditioning Circuit', label: 'Conditioning' },
       ];
@@ -1726,7 +1732,7 @@
                   <div class="bg-surface border border-borderdim hover:border-gray-500 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
                     <div class="space-y-2">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-elevated text-gray-300 border border-borderdim">${escapeHtml(ex.sessionShort)} • ${escapeHtml(ex.section)}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-elevated text-gray-300 border border-borderdim">${escapeHtml(ex.sessionDay || ex.sessionShort)} • ${escapeHtml(ex.section)}</span>
                         <span class="text-[10px] font-bold px-2 py-0.5 rounded ${
                           isIG ? 'bg-pink-500/15 text-pink-400' : (vmeta.type === 'none' ? 'bg-gray-700/50 text-gray-400' : 'bg-red-500/15 text-red-400')
                         }">${isIG ? 'Instagram' : (vmeta.type === 'none' ? 'Cue Guide' : 'YouTube')}</span>
@@ -1815,7 +1821,7 @@
               <table class="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr class="text-gray-400 border-b border-borderdim">
-                    <th class="py-2 pr-3 font-semibold">Session</th>
+                    <th class="py-2 pr-3 font-semibold">Training Day</th>
                     ${[1,2,3,4,5,6].map(w => `<th class="py-2 px-2 text-center font-bold">W${w}</th>`).join('')}
                   </tr>
                 </thead>
@@ -2292,7 +2298,7 @@
       const rx = getExercisePrescription(ex, state.selectedWeek);
 
       titleEl.textContent = ex.name;
-      metaEl.textContent = `${ex.sessionShort} • ${ex.section} • ${rx.sets} × ${rx.reps}`;
+      metaEl.textContent = `${ex.sessionDay || ex.sessionShort} • ${ex.section} • ${rx.sets} × ${rx.reps}`;
 
       let embedHtml = '';
       if (vmeta.type === 'youtube-short') {
