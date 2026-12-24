@@ -4,7 +4,7 @@
  * - Cache-first / stale-while-revalidate for icons & pinned CDN scripts for offline gym use
  */
 
-const CACHE_NAME = 'block-three-snc-v3';
+const CACHE_NAME = 'block-three-snc-v4';
 
 const APP_SHELL = [
   './',

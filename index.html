@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Block Three SNC — Strength, Conditioning &amp; Rehab</title>
-  <meta name="description" content="Block Three SNC — 6-Week Strength & Conditioning, Shoulder Stability, and Adductor Rehab Progressive Web App with built-in video tutorials." />
+  <meta name="description" content="Block Three SNC — 6-Week Strength & Conditioning, Shoulder Stability, Hip Adductor Rehab, and Full-Body Tendon Strengthening PWA with built-in video tutorials." />
   <meta name="theme-color" content="#0A0C10" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -18,7 +18,7 @@
   <!-- Legacy Cache Migration (cleans up old SNC Guided v10 root cache without touching user data) -->
   <script>
     (function () {
-      const APP_BUILD = 'block3-v1.2.0';
+      const APP_BUILD = 'block3-v1.3.0';
       try {
         const prevBuild = localStorage.getItem('snc_app_build_version');
         if (prevBuild && prevBuild !== APP_BUILD) {
@@ -26,7 +26,7 @@
           if ('caches' in window) {
             caches.keys().then(function (names) {
               names.forEach(function (name) {
-                if (name === 'snc-workout-v10' || name === 'block-three-snc-v1' || name === 'block-three-snc-v2' || (name.startsWith('snc-workout-') && !name.startsWith('snc-workout-v2-'))) {
+                if (name === 'snc-workout-v10' || name === 'block-three-snc-v1' || name === 'block-three-snc-v2' || name === 'block-three-snc-v3' || (name.startsWith('snc-workout-') && !name.startsWith('snc-workout-v2-'))) {
                   caches.delete(name);
                 }
               });
@@ -289,12 +289,20 @@
     // 1. GROUNDED PROGRAM DATA (Shashank_SNC_Program - Dec 2026 + Prompt Sets)
     // =========================================================================
     const WEEK_META = {
-      1: { label: 'Week 1', phase: 'Accumulation', mainSets: 4, mainReps: '5', mainRir: 'Max 2-3 reps in tank', condSec: 20, condRest: 20 },
-      2: { label: 'Week 2', phase: 'Accumulation', mainSets: 4, mainReps: '5', mainRir: 'Max 2-3 reps in tank', condSec: 20, condRest: 20 },
-      3: { label: 'Week 3', phase: 'Intensification', mainSets: 4, mainReps: '4', mainRir: 'Max 1-2 reps in tank', condSec: 25, condRest: 25 },
-      4: { label: 'Week 4', phase: 'Intensification', mainSets: 4, mainReps: '4', mainRir: 'Max 1-2 reps in tank', condSec: 25, condRest: 25 },
-      5: { label: 'Week 5', phase: 'Peak / Failure', mainSets: 4, mainReps: '3', mainRir: 'Failure', condSec: 30, condRest: 30 },
-      6: { label: 'Week 6', phase: 'Peak / Failure', mainSets: 4, mainReps: '3', mainRir: 'Failure', condSec: 30, condRest: 30 },
+      1: { label: 'Week 1', phase: 'Accumulation', mainSets: 4, mainReps: '5', mainRir: 'Max 2-3 reps in tank', condSec: 20, condRest: 20, tendonPhase: 'Heavy Isometrics', tendonSummary: '3 × 35s hold • RPE 7–8', tendonReps: '35 sec hold', tendonLoad: 'RPE 7–8', tendonRest: '90 sec rest', tendonRestSec: 90, tendonNote: 'Static high-tension holds build stiffness & collagen signaling safely.' },
+      2: { label: 'Week 2', phase: 'Accumulation', mainSets: 4, mainReps: '5', mainRir: 'Max 2-3 reps in tank', condSec: 20, condRest: 20, tendonPhase: 'Heavy Isometrics', tendonSummary: '3 × 35s hold • RPE 7–8', tendonReps: '35 sec hold', tendonLoad: 'RPE 7–8', tendonRest: '90 sec rest', tendonRestSec: 90, tendonNote: 'Static high-tension holds build stiffness & collagen signaling safely.' },
+      3: { label: 'Week 3', phase: 'Intensification', mainSets: 4, mainReps: '4', mainRir: 'Max 1-2 reps in tank', condSec: 25, condRest: 25, tendonPhase: 'Heavy Slow Resistance', tendonSummary: '3 × 10 (3s/3s) • RPE 7–8', tendonReps: '10 (3s/3s)', tendonLoad: 'RPE 7–8', tendonRest: '90 sec rest', tendonRestSec: 90, tendonNote: '3s up / 3s down controlled full-ROM loading — zero bounce.' },
+      4: { label: 'Week 4', phase: 'Intensification', mainSets: 4, mainReps: '4', mainRir: 'Max 1-2 reps in tank', condSec: 25, condRest: 25, tendonPhase: 'Heavy Slow Resistance', tendonSummary: '3 × 10 (3s/3s) • RPE 7–8', tendonReps: '10 (3s/3s)', tendonLoad: 'RPE 7–8', tendonRest: '90 sec rest', tendonRestSec: 90, tendonNote: '3s up / 3s down controlled full-ROM loading — zero bounce.' },
+      5: { label: 'Week 5', phase: 'Peak / Failure', mainSets: 4, mainReps: '3', mainRir: 'Failure', condSec: 30, condRest: 30, tendonPhase: 'Peak Tendon Stiffness', tendonSummary: '3 × 8 (4s ecc) • RPE 8–9', tendonReps: '8 (4s ecc)', tendonLoad: 'RPE 8–9', tendonRest: '2 min rest', tendonRestSec: 120, tendonNote: 'Heavy controlled eccentric loading for direct compound-lift force transfer.' },
+      6: { label: 'Week 6', phase: 'Peak / Failure', mainSets: 4, mainReps: '3', mainRir: 'Failure', condSec: 30, condRest: 30, tendonPhase: 'Peak Tendon Stiffness', tendonSummary: '3 × 8 (4s ecc) • RPE 8–9', tendonReps: '8 (4s ecc)', tendonLoad: 'RPE 8–9', tendonRest: '2 min rest', tendonRestSec: 120, tendonNote: 'Heavy controlled eccentric loading for direct compound-lift force transfer.' },
+    };
+
+    const TENDON_SCIENCE_VIDEO = {
+      name: '3 Isometric Exercises for Strengthening Tendons & Ligaments',
+      meta: 'Tendon Science Briefing • UC Davis Health • 8:06',
+      creator: 'Prof. Keith Baar, PhD (Molecular Exercise Physiology, UC Davis)',
+      url: 'https://www.youtube.com/watch?v=GJuzyy2YRRk',
+      cue: 'Prof. Keith Baar explains why short bouts of heavy isometric tension trigger collagen synthesis and tendon stiffness without unnecessary joint irritation — the exact science behind Day 6 Weeks 1–2 before progressing into Heavy Slow Resistance (Weeks 3–6).',
     };
 
     const SESSIONS = [
@@ -430,6 +438,30 @@
           { id: 'ad_5', section: 'Adductor Rehab', name: 'Medial ham activation', sets: 2, reps: '8', url: 'https://youtube.com/shorts/MRlvvZAyJNQ?si=KHpzMiiP5a0JUdx0', cue: 'Turn foot slightly inward and focus on feeling the inner hamstring fire.' },
           { id: 'ad_6', section: 'Adductor Rehab', name: 'Eccentric Thomas', sets: 2, reps: '8', url: 'https://youtube.com/shorts/nWPOSc5dBPI?si=aNJ_42EefV9Q7Ire', cue: 'Lower the leg slowly on a controlled eccentric while hugging opposite knee.' },
           { id: 'ad_7', section: 'Adductor Rehab', name: 'Adductor side plank lift off', sets: 2, reps: '12', url: 'https://youtube.com/shorts/_1-opO08nrI?si=L0RqhpeMbkACXdzb', cue: '12 reps per side; keep torso aligned and lift bottom leg smoothly.' },
+        ]
+      },
+      {
+        id: 'tendon',
+        dayLabel: 'Day 6',
+        shortTitle: 'Day 6 • Tendons',
+        title: 'Day 6 — Tendon Strengthening',
+        subtitle: 'Patellar • Achilles • Hamstring • Glute • Adductor • Cuff • Biceps • Elbow',
+        category: 'tendon',
+        accent: 'cond',
+        estMins: 40,
+        exercises: [
+          // Lower-Body Tendons
+          { id: 'td_1', section: 'Lower-Body Tendons', isTendon: true, name: 'Spanish Squat (Patellar & Quad Tendon)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=hgFxm5KIF7M', cue: 'Carryover: Front Squat & Split Squat. Anchor a heavy band behind your knees, torso upright, vertical shins. Steady tension — no bounce. Source: E3 Rehab (Drs. Spinelli, Comella & Surdyka, DPT).' },
+          { id: 'td_2', section: 'Lower-Body Tendons', isTendon: true, eachSide: true, name: 'Standing SL Calf Raise (Achilles — Gastroc)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=DnxahqgsAEw&t=755s', cue: 'Carryover: Deadlift floor drive & squat ankle stiffness. Knee straight to target gastrocnemius & Achilles. Avoid deep heel drops if insertional pain flares. Video jumps to 12:35 (Iso & HSR stages). Source: E3 Rehab (DPT).' },
+          { id: 'td_3', section: 'Lower-Body Tendons', isTendon: true, name: 'Seated / Bent-Knee Calf Raise (Achilles — Soleus)', sets: 3, creator: 'E3 Rehab Library (DPT)', url: 'https://www.youtube.com/watch?v=rbDYKkYuRmI', cue: 'Carryover: Bottom-position Front Squat & Split Squat stability. Keep knees bent ~90° to isolate the soleus and deep Achilles; load heavy with slow control. Source: E3 Rehab Exercise Library (DPT).' },
+          { id: 'td_4', section: 'Lower-Body Tendons', isTendon: true, eachSide: true, name: 'Hamstring Bridge / RDL (Proximal Hamstring)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=uzbg4ZOWwoQ&t=360s', cue: 'Carryover: Conventional Deadlift & Pendlay Row. W1–2: long-lever isometric bridge (minimal sit-bone compression). W3–6: progress to slow SL bridge / staggered RDL. Video jumps to 6:00 (4 Stages). Source: E3 Rehab (DPT).' },
+          { id: 'td_5', section: 'Lower-Body Tendons', isTendon: true, eachSide: true, name: 'Glute Medius / Lateral Hip Load (Gluteal Tendon)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=e_Kk-XqPWZo&t=454s', cue: 'Carryover: Deadlift lockout & single-leg Split Squat stability. Keep pelvis stacked and avoid crossing leg past midline under load. Video jumps to 7:34 (Exercises). Source: E3 Rehab (DPT).' },
+          { id: 'td_6', section: 'Lower-Body Tendons', isTendon: true, eachSide: true, tendonIsometricOnly: true, name: 'Copenhagen Plank (Adductor Tendon)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=YRRnnZsRs9U&t=71s', cue: 'Carryover: Squat & Split Squat groin durability (pairs with Day 5). W1–2: short-lever knee on bench (25–35s ES). W3–4: dynamic adduction (3×8–10 ES). W5–6: straight-leg lever (25–35s ES). Video jumps to 1:11. Source: E3 Rehab (DPT).' },
+          // Upper-Body & Grip Tendons
+          { id: 'td_7', section: 'Upper-Body & Grip Tendons', isTendon: true, eachSide: true, name: 'Sidelying External Rotation (Rotator Cuff)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=X46R4sDzm5E', cue: 'Carryover: Military Press, Flat Bench & Front Rack stability (pairs with Day 4). Pin elbow gently to torso (towel optional) and rotate smoothly without trunk roll. Source: E3 Rehab (DPT).' },
+          { id: 'td_8', section: 'Upper-Body & Grip Tendons', isTendon: true, name: 'Slow Eccentric / Iso Biceps Curl (Biceps Tendon)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=A2KxUaOdmWY&t=504s', cue: 'Carryover: Pendlay Rows, Pull-Ups & Deadlift elbow health. Keep shoulders down/back; use neutral grip if anterior shoulder feels irritable. Video jumps to 8:24 (Biceps Exercises). Source: E3 Rehab (DPT).' },
+          { id: 'td_9', section: 'Upper-Body & Grip Tendons', isTendon: true, eachSide: true, name: 'Wrist Extension (Lateral Elbow / Extensors)', sets: 3, creator: '[P]rehab (DPT)', url: 'https://www.youtube.com/watch?v=4bgELYdFavs&t=67s', cue: 'Carryover: Barbell grip, Bench & Press wrist stack. Rest forearm supported, palm down; lower slowly and extend smoothly. Video jumps to 1:07. Source: The [P]rehab Guys (Drs. Lau, Maghsoodi & Lindell, DPT).' },
+          { id: 'td_10', section: 'Upper-Body & Grip Tendons', isTendon: true, eachSide: true, name: 'Wrist Flexion Curl (Medial Elbow / Flexors)', sets: 3, creator: 'E3 Rehab (DPT)', url: 'https://www.youtube.com/watch?v=Brms6J5hz4c&t=93s', cue: 'Carryover: Heavy Conventional Deadlift, Pendlay Rows & Pull-Ups. Rest forearm supported, palm up; control the eccentric finger/wrist roll and curl smoothly. Video jumps to 1:33. Source: E3 Rehab (DPT).' },
         ]
       }
     ];
@@ -651,6 +683,22 @@
           restSec: wm.condRest,
         };
       }
+      if (ex.isTendon) {
+        let repsLabel = ex.eachSide && /sec/.test(wm.tendonReps)
+          ? wm.tendonReps.replace('hold', 'ES')
+          : (ex.eachSide && !/sec/.test(wm.tendonReps) ? `${wm.tendonReps} ES` : wm.tendonReps);
+        if (ex.tendonIsometricOnly && week >= 5) {
+          repsLabel = '30 sec ES (long-lever)';
+        }
+        return {
+          sets: ex.sets || 3,
+          reps: repsLabel,
+          load: wm.tendonLoad,
+          rest: wm.tendonRest,
+          note: wm.tendonNote,
+          restSec: wm.tendonRestSec,
+        };
+      }
       return {
         sets: ex.sets || 2,
         reps: ex.reps || '8',
@@ -673,13 +721,15 @@
           sourceLabel: 'YouTube Short',
         };
       }
-      // Standard YouTube Watch
+      // Standard YouTube Watch (supports optional &t=123s start timestamp)
       m = url.match(/youtube\.com\/watch\?v=([a-zA-Z0-9_-]{6,})/);
       if (m) {
+        const tm = url.match(/[?&]t=(\d+)s?/);
+        const startParam = tm ? `&start=${tm[1]}` : '';
         return {
           type: 'youtube-video',
           id: m[1],
-          embedUrl: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1`,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1${startParam}`,
           sourceLabel: 'YouTube Video',
         };
       }
@@ -1208,6 +1258,8 @@
       const wm = WEEK_META[state.selectedWeek];
       const sncSessions = SESSIONS.filter(s => s.category === 'snc');
       const rehabSessions = SESSIONS.filter(s => s.category === 'rehab');
+      const tendonSessions = SESSIONS.filter(s => s.category === 'tendon');
+      const totalDays = SESSIONS.length;
       const weekCompletedCount = SESSIONS.filter(s => isSessionCompletedInWeek(state.selectedWeek, s.id)).length;
 
       return `
@@ -1220,7 +1272,7 @@
                 <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Select Training Week</h2>
               </div>
               <div class="text-xs font-semibold text-gray-400 bg-elevated px-3 py-1.5 rounded-full border border-borderdim tabular-nums">
-                ${weekCompletedCount}/5 Days Done
+                ${weekCompletedCount}/${totalDays} Days Done
               </div>
             </div>
 
@@ -1235,14 +1287,14 @@
                       : 'bg-elevated/70 text-gray-300 border-borderdim hover:border-gray-500 font-semibold'
                   }">
                     <div class="text-xs sm:text-sm">W${w}</div>
-                    <div class="text-[10px] ${active ? 'text-obsidian/80' : 'text-gray-500'} tabular-nums">${doneCount}/5</div>
+                    <div class="text-[10px] ${active ? 'text-obsidian/80' : 'text-gray-500'} tabular-nums">${doneCount}/${totalDays}</div>
                   </button>
                 `;
               }).join('')}
             </div>
 
             <!-- Periodization Snapshot -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
               <div class="bg-obsidian/70 border border-borderdim rounded-xl p-3 flex items-center gap-3">
                 <div class="w-8 h-8 rounded-lg bg-volt/15 text-volt flex items-center justify-center shrink-0">
                   <i data-lucide="flame" class="w-4 h-4"></i>
@@ -1273,6 +1325,16 @@
                   <div class="text-[11px] text-cond">4-Move Circuit</div>
                 </div>
               </div>
+              <div class="bg-obsidian/70 border border-cond/30 rounded-xl p-3 flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-cond/15 text-cond flex items-center justify-center shrink-0">
+                  <i data-lucide="shield" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-gray-400 text-[11px]">Tendon Day (Day 6)</div>
+                  <div class="font-bold text-white">${wm.tendonSummary}</div>
+                  <div class="text-[11px] text-cond">${wm.tendonPhase}</div>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -1297,6 +1359,19 @@
               ${rehabSessions.map(s => renderSessionCard(s)).join('')}
             </div>
           </section>
+
+          <!-- Tendon Strengthening Day -->
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-cond">Day 6 • Full-Body Tendon Strengthening</h3>
+              <button type="button" data-open-tendon-science class="text-[11px] font-bold text-cond hover:underline flex items-center gap-1">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Why It Works (Prof. Keith Baar, PhD)
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-3">
+              ${tendonSessions.map(s => renderSessionCard(s)).join('')}
+            </div>
+          </section>
         </div>
       `;
     }
@@ -1315,14 +1390,22 @@
       }
       const inProgress = draft && completedSets > 0;
       const isRehab = s.category === 'rehab';
+      const isTendon = s.category === 'tendon';
+      const badgeClass = isTendon
+        ? 'bg-cond/15 text-cond'
+        : (isRehab ? 'bg-rehab/15 text-rehab' : 'bg-volt/15 text-volt');
+      const badgeLabel = isTendon
+        ? `Week ${state.selectedWeek} • Tendon Day`
+        : (isRehab ? `Week ${state.selectedWeek} • Rehab Day` : `Week ${state.selectedWeek} • Gym Day`);
+      const btnClass = isTendon
+        ? 'bg-cond text-obsidian hover:bg-amber-400'
+        : (isRehab ? 'bg-rehab text-obsidian hover:bg-sky-300' : 'bg-volt text-obsidian hover:bg-voltDark');
 
       return `
-        <div class="bg-surface border ${done ? 'border-emerald-500/50' : (inProgress ? 'border-volt/50' : 'border-borderdim')} rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-gray-500 transition">
+        <div class="bg-surface border ${done ? 'border-emerald-500/50' : (inProgress ? 'border-volt/50' : (isTendon ? 'border-cond/40' : 'border-borderdim'))} rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-gray-500 transition">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                isRehab ? 'bg-rehab/15 text-rehab' : 'bg-volt/15 text-volt'
-              }">${isRehab ? `Week ${state.selectedWeek} • Rehab Day` : `Week ${state.selectedWeek} • Gym Day`}</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${badgeClass}">${badgeLabel}</span>
               ${done
                 ? '<span class="text-[11px] font-bold text-emerald-400 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Logged</span>'
                 : (inProgress
@@ -1333,16 +1416,13 @@
             </div>
             <h4 class="text-base font-extrabold text-white leading-snug">${escapeHtml(s.title)}</h4>
             <p class="text-xs text-gray-400 mt-1">${escapeHtml(s.subtitle)}</p>
+            ${isTendon ? `<p class="text-[11px] text-cond/90 font-semibold mt-2">Week ${state.selectedWeek} Protocol: ${WEEK_META[state.selectedWeek].tendonPhase} (${WEEK_META[state.selectedWeek].tendonSummary}) • E3 Rehab &amp; [P]rehab (DPT)</p>` : ''}
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderdim/70">
             <span class="text-[11px] text-gray-400 flex items-center gap-1">
               <i data-lucide="video" class="w-3.5 h-3.5 text-gray-500"></i> ${s.exercises.length} drills
             </span>
-            <button type="button" data-start-session="${s.id}" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
-              isRehab
-                ? 'bg-rehab text-obsidian hover:bg-sky-300'
-                : 'bg-volt text-obsidian hover:bg-voltDark'
-            }">
+            <button type="button" data-start-session="${s.id}" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${btnClass}">
               <span>${inProgress ? 'Resume' : (done ? 'Log Again' : 'Start')}</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -1358,6 +1438,9 @@
           saveState();
           render();
         });
+      });
+      document.querySelectorAll('[data-open-tendon-science]').forEach(btn => {
+        btn.addEventListener('click', () => openVideoGuide(TENDON_SCIENCE_VIDEO));
       });
       document.querySelectorAll('[data-start-session]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1427,6 +1510,16 @@
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-white">${escapeHtml(session.title)}</h2>
               <p class="text-xs text-gray-400 mt-0.5">${escapeHtml(session.subtitle)}</p>
+              ${session.category === 'tendon' ? `
+                <div class="mt-2.5 bg-cond/10 border border-cond/30 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div class="text-amber-100">
+                    <strong class="text-cond">Week ${state.selectedWeek} • ${wm.tendonPhase}:</strong> ${wm.tendonSummary}. ${wm.tendonNote}
+                  </div>
+                  <button type="button" data-open-tendon-science class="font-bold text-cond hover:underline flex items-center gap-1 shrink-0">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Prof. Keith Baar, PhD
+                  </button>
+                </div>
+              ` : ''}
             </div>
 
             <!-- Progress bar -->
@@ -1448,11 +1541,12 @@
           ${sections.map(sec => {
             const isCond = sec.name === 'Conditioning Circuit';
             const isMain = sec.name === 'Mains';
+            const isTendonSec = sec.name === 'Lower-Body Tendons' || sec.name === 'Upper-Body & Grip Tendons';
             return `
               <section class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                   <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full ${isMain ? 'bg-volt' : (isCond ? 'bg-cond' : 'bg-rehab')}"></span>
+                    <span class="w-2 h-2 rounded-full ${isMain ? 'bg-volt' : ((isCond || isTendonSec) ? 'bg-cond' : 'bg-rehab')}"></span>
                     <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-300">${escapeHtml(sec.name)}</h3>
                   </div>
                   ${isCond ? `
@@ -1527,7 +1621,7 @@
             <div class="grid grid-cols-12 gap-2 px-2 text-[10px] font-bold uppercase tracking-wider text-gray-500">
               <div class="col-span-2">Set</div>
               <div class="col-span-4">${ex.isConditioning || ex.isTimed ? 'Load / Band' : `Load (${state.settings.unit})`}</div>
-              <div class="col-span-4">${ex.isConditioning || ex.isTimed ? 'Duration' : 'Reps'}</div>
+              <div class="col-span-4">${ex.isConditioning || ex.isTimed ? 'Duration' : (ex.isTendon && state.selectedWeek <= 2 ? 'Hold Time' : 'Reps / Tempo')}</div>
               <div class="col-span-2 text-right">Done</div>
             </div>
 
@@ -1613,6 +1707,9 @@
         openTimerModal();
       });
 
+      document.querySelectorAll('[data-open-tendon-science]').forEach(btn => {
+        btn.addEventListener('click', () => openVideoGuide(TENDON_SCIENCE_VIDEO));
+      });
       document.querySelectorAll('[data-open-tutorial]').forEach(btn => {
         btn.addEventListener('click', () => {
           const exId = btn.getAttribute('data-open-tutorial');
@@ -1742,7 +1839,7 @@
             completedSets += 1;
             const w = parseFloat(s.load);
             const r = parseFloat(s.reps);
-            if (!isNaN(w) && !isNaN(r) && w > 0 && r > 0) {
+            if (!isNaN(w) && !isNaN(r) && w > 0 && r > 0 && !/sec/i.test(String(s.reps))) {
               totalVolume += w * r;
             }
           }
@@ -1879,7 +1976,7 @@
       const filtered = all.filter(ex => {
         const matchQ = !q || ex.name.toLowerCase().includes(q) || ex.section.toLowerCase().includes(q) || (ex.cue || '').toLowerCase().includes(q);
         let matchG = true;
-        if (grp === 'day1' || grp === 'day2' || grp === 'day3' || grp === 'shoulder' || grp === 'adductor') {
+        if (grp === 'day1' || grp === 'day2' || grp === 'day3' || grp === 'shoulder' || grp === 'adductor' || grp === 'tendon') {
           matchG = ex.sessionId === grp;
         } else if (grp === 'Mains' || grp === 'Mobility' || grp === 'Conditioning Circuit') {
           matchG = ex.section === grp;
@@ -1894,6 +1991,7 @@
         { id: 'day3', label: 'Day 3' },
         { id: 'shoulder', label: 'Day 4: Shoulder' },
         { id: 'adductor', label: 'Day 5: Adductor' },
+        { id: 'tendon', label: 'Day 6: Tendons' },
         { id: 'Mains', label: 'Main Lifts' },
         { id: 'Conditioning Circuit', label: 'Conditioning' },
       ];
@@ -1901,10 +1999,15 @@
       return `
         <div class="space-y-5">
           <div class="bg-surface border border-borderdim rounded-2xl p-4 sm:p-5 space-y-4">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-volt">Inbuilt Video Library</div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">All ${all.length} Exercise Tutorials</h2>
-              <p class="text-xs text-gray-400 mt-0.5">Every YouTube Short, YouTube video, and Instagram drill from your Block Three SNC program plays right inside the app.</p>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-volt">Inbuilt Video Library</div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">All ${all.length} Exercise Tutorials</h2>
+                <p class="text-xs text-gray-400 mt-0.5">Every YouTube Short, DPT tendon guide, and Instagram drill from your Block Three SNC program plays right inside the app.</p>
+              </div>
+              <button type="button" data-open-tendon-science class="px-3 py-2 rounded-xl bg-cond/15 hover:bg-cond/25 border border-cond/40 text-cond text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i> Tendon Science (Prof. Keith Baar, PhD)
+              </button>
             </div>
 
             <!-- Search Input -->
@@ -1956,6 +2059,7 @@
                         }">${isIG ? 'Instagram' : (vmeta.type === 'none' ? 'Cue Guide' : 'YouTube')}</span>
                       </div>
                       <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHtml(ex.name)}</h3>
+                      ${ex.creator ? `<div class="text-[10px] font-bold text-cond">${escapeHtml(ex.creator)}</div>` : ''}
                       <div class="text-[11px] text-gray-400">W${state.selectedWeek} Target: <span class="text-gray-200 font-semibold">${rx.sets} × ${rx.reps}</span>${rx.load ? ` • <span class="text-volt">${escapeHtml(rx.load)}</span>` : ''}</div>
                       ${ex.cue ? `<p class="text-[11px] text-gray-400 line-clamp-2">${escapeHtml(ex.cue)}</p>` : ''}
                     </div>
@@ -1991,6 +2095,9 @@
           saveState();
           render();
         });
+      });
+      document.querySelectorAll('[data-open-tendon-science]').forEach(btn => {
+        btn.addEventListener('click', () => openVideoGuide(TENDON_SCIENCE_VIDEO));
       });
       document.querySelectorAll('[data-play-tut]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2518,6 +2625,41 @@
     // =========================================================================
     // 7. INBUILT TUTORIAL PLAYER MODAL
     // =========================================================================
+    function openVideoGuide(guide) {
+      if (state.activeSessionId) {
+        touchActiveDraft();
+        saveState();
+      }
+      const modal = document.getElementById('tutorialModal');
+      const titleEl = document.getElementById('tutModalTitle');
+      const metaEl = document.getElementById('tutModalMeta');
+      const bodyEl = document.getElementById('tutModalBody');
+      const vmeta = parseVideoMeta(guide.url);
+
+      titleEl.textContent = guide.name;
+      metaEl.textContent = guide.meta || 'Physio Guide';
+
+      bodyEl.innerHTML = `
+        <div class="video-wrap-wide border border-borderdim">
+          <iframe src="${vmeta.embedUrl}" title="${escapeHtml(guide.name)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+        ${guide.creator ? `<div class="text-[11px] font-bold text-cond">${escapeHtml(guide.creator)}</div>` : ''}
+        ${guide.cue ? `
+          <div class="bg-obsidian border border-borderdim rounded-2xl p-3.5 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-volt">Protocol Summary</div>
+            <p class="text-xs text-gray-200 leading-relaxed">${escapeHtml(guide.cue)}</p>
+          </div>
+        ` : ''}
+        <div class="flex justify-end pt-1">
+          <a href="${escapeHtml(guide.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-elevated hover:bg-borderdim border border-borderdim text-xs font-bold text-white inline-flex items-center gap-1.5 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-volt"></i> Open on YouTube
+          </a>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      refreshIcons();
+    }
+
     function openTutorialById(exId) {
       if (state.activeSessionId) {
         touchActiveDraft();
@@ -2577,7 +2719,7 @@
         ${embedHtml}
         ${ex.cue ? `
           <div class="bg-obsidian border border-borderdim rounded-2xl p-3.5 space-y-1">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-volt">Coaching Cue</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-volt">${ex.creator ? `Coaching Cue • ${escapeHtml(ex.creator)}` : 'Coaching Cue'}</div>
             <p class="text-xs text-gray-200 leading-relaxed">${escapeHtml(ex.cue)}</p>
           </div>
         ` : ''}
